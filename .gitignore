@@ -1,0 +1,18 @@
+# Private data: shared through a private Drive link, NOT on Git
+dataset/
+models/
+features/
+memes/**/*.png
+memes/**/*.jpg
+memes/**/*.jpeg
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
