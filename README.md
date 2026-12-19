@@ -100,13 +100,23 @@ otherwise). `b` = background, `s` = screenshot, `q` = quit.
 | `evaluate.py` | Metrics, confusion matrices, inference time |
 | `app.py` | Real-time recognition + meme viewer |
 
+
+## Results (test participant 03, 534 images)
+
+| Model | Accuracy | F1 (macro) | Time / image |
+|---|---|---|---|
+| M1 pixels + k-NN | 0.830 | 0.823 | 26.23 ms |
+| M2 pixels + SVM | 0.912 | 0.911 | 4.44 ms |
+| M3 HOG + k-NN | 0.925 | 0.924 | 2.61 ms |
+| M4 HOG + SVM (final) | 0.968 | 0.967 | 1.33 ms |
+
 ## Dataset and models
 
-Not stored on Git (private data). Private link: **TODO**
+Private link: https://drive.google.com/... (access on request)
 
 ## Authors
 
-- TODO
-- TODO
-- TODO
-- TODO
+- Yassmine KHARBOUCH
+- Israe MAKKOUR
+- Ikram MIMOUNI
+- Chaymae ZAOUCHI

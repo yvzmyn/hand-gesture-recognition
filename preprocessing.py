@@ -20,22 +20,20 @@ import numpy as np
 # ---------------------------------------------------------------------------
 FRAME_WIDTH, FRAME_HEIGHT = 640, 480
 ROI_SIZE = 300
-ROI_X1, ROI_Y1 = 320, 90                      # top-left corner of the ROI
+ROI_X1, ROI_Y1 = 320, 90                     
 ROI_X2, ROI_Y2 = ROI_X1 + ROI_SIZE, ROI_Y1 + ROI_SIZE
 
-FLIP_FRAME = True        # mirror the webcam image (more natural for the user)
-GAUSSIAN_KSIZE = 5       # test 3 and 5
-THRESHOLD = 30           # test 15, 30 and 50
-MORPH_KSIZE = 5          # test 3 and 5
-MIN_HAND_AREA = 3000     # in pixels, choose experimentally
-IMG_SIZE = 64            # normalized silhouette size
+FLIP_FRAME = True        
+GAUSSIAN_KSIZE = 5  
+THRESHOLD = 30       
+MORPH_KSIZE = 5       
+MIN_HAND_AREA = 3000     
+IMG_SIZE = 64            
 
 GESTURES = ["fist", "one_finger", "two_fingers", "open_hand", "thumbs_up"]
 
 
-# ---------------------------------------------------------------------------
-# Step 1 - Webcam
-# ---------------------------------------------------------------------------
+
 def open_camera(index=0):
     """Open the webcam and set the 640x480 resolution."""
     cap = cv2.VideoCapture(index)
@@ -57,9 +55,7 @@ def read_frame(cap):
     return frame
 
 
-# ---------------------------------------------------------------------------
-# Step 2 - Region of interest
-# ---------------------------------------------------------------------------
+
 def get_roi(frame):
     """Extract the ROI by NumPy slicing (call BEFORE drawing annotations)."""
     return frame[ROI_Y1:ROI_Y2, ROI_X1:ROI_X2].copy()
@@ -69,9 +65,6 @@ def draw_roi(frame, color=(0, 255, 0)):
     cv2.rectangle(frame, (ROI_X1, ROI_Y1), (ROI_X2, ROI_Y2), color, 2)
 
 
-# ---------------------------------------------------------------------------
-# Steps 3 & 4 - Preprocessing and segmentation
-# ---------------------------------------------------------------------------
 def preprocess(roi, ksize=GAUSSIAN_KSIZE):
     """Grayscale + Gaussian blur. Used for BOTH the background and each frame."""
     gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY)
@@ -86,9 +79,6 @@ def segment(gray, background, T=THRESHOLD):
     return difference, mask
 
 
-# ---------------------------------------------------------------------------
-# Step 5 - Morphology
-# ---------------------------------------------------------------------------
 def clean_mask(mask, k=MORPH_KSIZE):
     """Opening (remove small noise) then closing (fill small holes)."""
     kernel = np.ones((k, k), np.uint8)
@@ -97,9 +87,6 @@ def clean_mask(mask, k=MORPH_KSIZE):
     return closed
 
 
-# ---------------------------------------------------------------------------
-# Step 6 - Hand extraction
-# ---------------------------------------------------------------------------
 def extract_hand(mask, min_area=MIN_HAND_AREA):
     """Keep only the largest external contour.
     Returns (silhouette, contour, bbox) or None if no hand is present."""
@@ -111,7 +98,6 @@ def extract_hand(mask, min_area=MIN_HAND_AREA):
     if cv2.contourArea(contour) < min_area:
         return None
 
-    # Draw ONLY the selected contour -> other regions are excluded
     hand_mask = np.zeros_like(mask)
     cv2.drawContours(hand_mask, [contour], -1, 255, thickness=cv2.FILLED)
 
@@ -120,9 +106,6 @@ def extract_hand(mask, min_area=MIN_HAND_AREA):
     return silhouette, contour, (x, y, w, h)
 
 
-# ---------------------------------------------------------------------------
-# Step 7 - Normalization
-# ---------------------------------------------------------------------------
 def normalize(silhouette, size=IMG_SIZE):
     """Resize keeping the aspect ratio, then center on a black size x size image.
     Example: 120x200 -> 38x64, with 13 black pixels on each side."""
@@ -141,9 +124,7 @@ def normalize(silhouette, size=IMG_SIZE):
                               cv2.BORDER_CONSTANT, value=0)
 
 
-# ---------------------------------------------------------------------------
-# Full pipeline
-# ---------------------------------------------------------------------------
+
 def process_roi(roi, background, ksize=GAUSSIAN_KSIZE, T=THRESHOLD,
                 morph_k=MORPH_KSIZE, min_area=MIN_HAND_AREA):
     """Run steps 4-7 on one ROI. Returns a dict with every intermediate image.
@@ -202,9 +183,7 @@ def save_screenshot(img, name, folder="screenshots"):
     return path
 
 
-# ---------------------------------------------------------------------------
-# Standalone demo: python preprocessing.py
-# ---------------------------------------------------------------------------
+
 if __name__ == "__main__":
     print("Keys: b = capture background | s = screenshot | q = quit")
     cap = open_camera()
@@ -214,7 +193,7 @@ if __name__ == "__main__":
         if frame is None:
             print("Frame acquisition failed")
             break
-        roi = get_roi(frame)           # extract BEFORE drawing
+        roi = get_roi(frame)           
 
         display = frame.copy()
         draw_roi(display)

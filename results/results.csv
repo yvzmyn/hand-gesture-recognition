@@ -1,0 +1,5 @@
+model,config,accuracy,precision_macro,recall_macro,f1_macro,ms_per_image
+M1,raw pixels + k-NN,0.8296,0.8451,0.8374,0.8227,26.230
+M2,raw pixels + SVM,0.9120,0.9109,0.9122,0.9111,4.443
+M3,HOG + k-NN,0.9251,0.9249,0.9265,0.9242,2.615
+M4,HOG + SVM,0.9682,0.9664,0.9676,0.9669,1.329

@@ -23,8 +23,8 @@ import numpy as np
 import preprocessing as pp
 from features import extract_features
 
-HISTORY_SIZE = 5     # keep the 5 last predictions
-MIN_VOTES = 3        # majority needs at least 3 identical predictions
+HISTORY_SIZE = 5     
+MIN_VOTES = 3        
 
 # Gesture -> command (adapt freely)
 COMMANDS = {
