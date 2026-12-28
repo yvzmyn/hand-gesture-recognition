@@ -120,3 +120,14 @@ Google Drive link: https://drive.google.com/drive/folders/1j9fCKwGID5f24tgbCsU3O
 - Israe MAKKOUR
 - Ikram MIMOUNI
 - Chaymae ZAOUCHI
+
+## Organisation du travail
+
+Le code a été centralisé sur un seul dépôt et un seul poste (celui de Kharbouch Yassmine),
+afin de garder une seule version du dataset, des modèles et des paramètres de
+prétraitement. C'est pour cela que les commits proviennent d'un seul compte.
+
+Les images du dataset ont été collectées sur l'ordinateur de Mimouni Ikram, dont la
+webcam donnait une segmentation plus nette, puis a été transmises.
+
+Tous les membres ont participé à la collecte des images en tant que participants.
