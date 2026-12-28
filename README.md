@@ -112,7 +112,7 @@ otherwise). `b` = background, `s` = screenshot, `q` = quit.
 
 ## Dataset and models
 
-Private link: https://drive.google.com/... (access on request)
+Google Drive link: https://drive.google.com/drive/folders/1j9fCKwGID5f24tgbCsU3O1o9empYQvBu?usp=drive_link
 
 ## Authors
 
